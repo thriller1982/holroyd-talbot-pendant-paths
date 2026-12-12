@@ -1,0 +1,1 @@
+507 whole-graph minimum independent domination controls passed; exact mixed strict-bound witness (mu,sigma)=(4,1).

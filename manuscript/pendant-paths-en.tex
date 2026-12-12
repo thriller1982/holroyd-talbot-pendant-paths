@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor}
+
+
+
+\usepackage[unicode,colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{123D54}
+\setlength\parindent{1.25em}
+\setlength\parskip{3pt}
+\linespread{1.08}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{\textsf{PENDANT PATHS \quad / \quad HOLROYD--TALBOT}}\hfill\textsf{v1.0.0}\qquad}
+\newcommand{\I}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ph}{\varphi}
+\newcommand{\st}{\mathcal S}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textsf{\color{teal}COMBINATORICS \quad / \quad PREPRINT}\hfill\textsf{12 DEC 2026 \quad v1.0.0}
+\par\noindent{\color{ink}\rule{\linewidth}{1pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink}
+The Holroyd--Talbot Conjecture for Graphs with Pendant Paths of Length Two and Three
+\par}\vspace{9pt}
+{\large thriller1982}\quad\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{Abstract.} On an arbitrary finite simple base, attach a positive number of two-edge paths at every vertex. We prove that a pendant leaf attains the intersecting-family bound at every rank up to half the total number of paths. Allowing three-edge paths as well, we compute the smallest maximal independent set exactly and prove a conditional rank bound. A private three-edge path allows its root to remain visible in a weighted reduction. The main step couples hidden vertex choices to biased orientations of complementary subsets of leaves.
+\end{quotation}
+\section{Introduction and results}
+For a graph $T$, let $\I_r(T)$ be its independent $r$-sets, $\I_r(T;v)$ those containing $v$, and $\mu(T)$ the minimum size of a maximal independent set. A family is intersecting if any two members meet. Holroyd and Talbot \cite{ht} conjectured that for $1\le r\le\lfloor\mu(T)/2\rfloor$ some star is a largest intersecting family in $\I_r(T)$. We call such ranks legal and address only this non-strict conclusion.
+
+Let $G$ be a nonempty finite simple graph. At each vertex $v$ attach $s_v$ paths $v-a-\ell$ and $t_v$ paths $v-a-b-\ell$, with nonnegative integer counts and $s_v+t_v\ge1$. All new vertices are distinct, and the only added edges are the indicated ones. Write $T$ for the result, $p=\sum_v(s_v+t_v)$ and $X=\{v:s_v=0\}$. Define
+\[
+ \sigma=\min\{|I|: I\subseteq V(G)\text{ independent},\ X\subseteq N_G[I]\},
+ \qquad \ph=(1+\sqrt5)/2.
+\]
+\head{Theorem A.} If every $t_v=0$, then $\mu(T)=p$. For every legal $r$ and intersecting $\F\subseteq\I_r(T)$,
+\begin{equation}\label{goal}
+ |\F|\le\max_{\ell\ \mathrm{attached\ leaf}}|\I_r(T;\ell)|.
+\end{equation}
+\head{Theorem B.} In general $\mu(T)=p+\sigma$. Put $\eta=1$ if all $s_v\le1$ and $\eta=5/6$ otherwise. Then \eqref{goal} holds at every legal rank satisfying $\ph r\le\eta p$. In particular, if all $s_v=0$, then $\sigma=\mu(G)$ and $p\ge(2+\sqrt5)\mu(G)$ suffices for all legal ranks.
+
+\section{Relation to earlier work}
+For an edgeless base with one two-edge path per vertex, Theorem A gives the range proved by Feghali, Hurlbert and Kamat \cite[Theorem 1]{fhk} for disjoint three-vertex paths. A single root gives a spider \cite{fjt,spider}. Attaching a private clique to a root joins every new clique vertex to it \cite{car,cor}. In our two-edge path only the first new vertex meets the root.
+
+Peng and Wu obtain bounds via independent closed-neighborhood witnesses \cite[Theorem 3]{pw1}, via a residual graph with at most one edge in trees \cite[Theorem 5]{pw2}, and via ordered cliques and support groups \cite[Theorems 4.2, 4.3 and Corollary 5.5]{pw3}. To see the distinction, take a four-cycle with two two-edge arms per root. Every root has inclusion-minimal closed neighborhood, since each neighbor has a neighbor outside it. Thus the minimal representatives still induce a cycle on the roots. Also each support has only one leaf. Our reduction allows a root to move to a leaf at distance two even when its closed neighborhood does not contain that of the leaf.
+
+\section{A weighted reduction}
+\head{Boolean inequality.} Let $O$ be a nonempty finite ordered set. If $W:2^O\to\mathbb R_{\ge0}$ is decreasing under inclusion and $\mathcal R$ is intersecting with no empty member, then
+\begin{equation}\label{boolean}
+ \sum_{Q\in\mathcal R}W(Q)\le\max_{i\in O}\sum_{Q\ni i}W(Q).
+\end{equation}
+This is Chang, Liu and Liu \cite[Proposition 5.3]{cll}. For clarity, extend $\mathcal R$ once to a maximal intersecting family $\mathcal U$ in the whole cube. By Ellis, Filmus and Friedgut \cite[Theorem 2]{eff}, for every downset $D$,
+\[
+ |\mathcal U\cap D|\le\sum_i c_i|\{Q\in D:i\in Q\}|,\qquad
+ c_i=\sum_{\max S=i}\widehat h(S)^2,\quad h=2\,1_{\mathcal U}-1 .
+\]
+Here $\widehat h(S)=2^{-|O|}\sum_A h(A)(-1)^{|S\cap A|}$. Exactly one side of each complementary pair belongs to $\mathcal U$, so the constant coefficient vanishes and Parseval gives $\sum c_i=1$. Integrate over $D=\{W>t\}$ for $t\ge0$, using the same coefficients throughout, then bound the average by its largest term.
+
+\head{Visible and hidden vertices.} Write $O=X\cup\{\text{attached leaves}\}$. Each last edge has an owner, its nonterminal endpoint. The other hidden vertices, called hubs, are roots outside $X$ and the first new vertices on three-edge paths. Each owner has exactly one hub neighbor and its private leaf. Each hub $z$ has a nonempty pool $L_z$ of leaves belonging to its owners. Each $x\in X$ has a designated path $x-a_x-b_x-\ell_x$ with $N_T(a_x)=\{x,b_x\}$.
+
+For $Q\subseteq O$, let $W(Q)$ count members of $\I_r(T)$ with trace exactly $Q$. For independent $Q$ of size at most $r$ the hidden graph $J$ is obtained by excluding neighbors of $Q$. Write $k=r-|Q|$ and $N$ for the number of surviving owners. Then $W(Q)=i_k(J)$, where $i_j$ counts independent $j$-sets and is zero for negative $j$. Otherwise $W(Q)=0$.
+
+\section{Two-edge attachments}
+When all arms have two edges, maximality requires exactly one endpoint of every last edge, and all owners together form an independent dominating set. Thus $\mu(T)=p$. Fix a legal $r$. Then $N=p-|Q|\ge2k$. We first give the counting and orientation arguments in a form that also permits visible roots.
+
+\subsection{Extension counts}
+Consider any induced hidden graph, allowing isolated owners and hubs of width zero. Width $q_z$ counts the surviving owners adjacent to $z$. For $j\ge0$,
+\begin{equation}\label{ratio}
+ (j+1)i_{j+1}(J)\ge(\eta N-j)i_j(J).
+\end{equation}
+Here $5/6$ always works, and $1$ works when every width is at most one. For a uniform independent $j$-set $A$, replacing a selected hub of positive width $q$ by any of its owners gives $q$ injective copies with disjoint images avoiding the hub. The sole selected owner of this pool identifies the replacement. Hence its selection probability is at most $1/(q+1)$. The number of available owner additions is
+\[
+ N-j-\sum_{z\in A\ \mathrm{hub}}(q_z-1).
+\]
+Zero widths help. For integers $q\ge1$, $(q-1)/(q+1)\le q/6$ follows from $(q-2)(q-3)\ge0$. Since $\sum q_z\le N$, the expected loss is at most $N/6$, and at most zero for widths at most one. Each enlarged set is counted at most $j+1$ times. An empty starting layer satisfies \eqref{ratio} directly.
+
+\head{Deleting an owner.} Suppose $k\ge1$ and $\eta N\ge\ph k$. For any owner $a$,
+\begin{equation}\label{del}
+ i_k(J)\ge i_{k-1}(J-a).
+\end{equation}
+For $k=1$ use $\{a\}$. An isolated $a$ may always be added. Otherwise let $z$ be its hub. When $q_z\ge3$, add $a$ if $z$ is absent, and replace $z$ by two fixed other owners of its pool if present. Both maps are injective, distinguished by membership of $a$.
+
+For $q_z=1,2$ delete $z$, its hub neighbors and its pool of owners, and denote the remaining counts by $u_j$. Cancel the images obtained by adding $a$ when $z$ is absent. The difference of the two sides of \eqref{del} on sets containing $z$ is $u_{k-1}-u_{k-2}$. The unused sets avoiding both $z,a$ include $u_k$ choices and, at width two, a further $u_{k-1}$ choices using the other owner.
+
+Write $L=\ph-1$. With $N-d$ owners, $d=1,2$, \eqref{ratio} gives
+\[
+ u_{k-1}\ge\frac{Lk+2-d\eta}{k-1}u_{k-2}\ge L u_{k-2},
+ \qquad u_k\ge\left(L+\frac{1-\eta}{k}\right)u_{k-1}\quad(d=1).
+\]
+Thus $L(1+L)=1$ suffices for width one and $2L>1$ for width two. This proves \eqref{del}. For Theorem A, $2\eta\ge5/3>\ph$, so adding a visible leaf decreases $W$ weakly by \eqref{del}. Traces already at rank $r$ have no positive-weight extensions.
+
+\subsection{Stabilization and complementary pairs}
+Shift each owner toward its leaf and each hub toward every leaf in its pool, one ordered pair at a time. Move a member containing the source and missing the target only if the replacement is absent from the family. The target's only neighbor is removed or already forbidden. Two moved sets meet. If a moved image missed a stationary member, that member would contain the source and miss the target. Its replacement would already be present and disjoint from the moving original. Thus size and intersection persist. Each change decreases total hidden occurrences, so iteration reaches stability.
+
+No trace is empty. Otherwise in that member move all hubs to distinct pool leaves and all remaining owners to their own leaves. Stability keeps the resulting disjoint member in the family. If two traces are disjoint, move their common owners in the first member to their leaves, necessarily absent in the second. No such move affects a shared hub's pool. If every shared hub had a leaf unused by both, moving each of these hubs there would give disjoint members. Consequently some shared hub has complementary leaf portions in the two traces.
+
+For each hub and each unordered pair of complementary subsets of its pool, independently choose one side globally. Choose the full side with probability $5/8$ and the empty side with $3/8$, and split all other pairs equally. For a fixed trace $Q$, mark a hub favorable when $Q\cap L_z$ is chosen. These marks are independent across hubs.
+
+\subsection{Conditional domination}
+In a uniform completion of $Q$ expose first the hubs with full leaf portion, then untouched original width-one hubs, then the rest. Use only positive-probability prefixes. Excluded hubs have bit zero. Reuse $N,k$ for residual counts. A selected hub of the first type costs no owner and one rank, and one of the second costs one of each. Thus $N\ge2k$ persists through these stages. At $k=0$ all further bits vanish.
+
+Remove the current hub, its hub neighbors and its surviving owners to form a graph with counts $u_j$. The selected branch has $u_{k-1}$ choices. For a full pool the other branch has at least $u_k$ choices. For untouched width one it has at least $u_k+u_{k-1}$, by optionally using the owner. In either case at least $2k-1$ owners remain, so \eqref{ratio} gives $u_k\ge(2/3)u_{k-1}$. The respective probabilities are at most $3/5<5/8$ and $3/8$. For other untouched pools the replacement bound is $1/3$, and for partial pools it is $1/2$, since other hubs cannot consume their owners.
+
+For fixed $Q$, threshold independent uniforms in exposure order at the conditional probabilities and at the mark probabilities. This couples the true hub set $M$ below a set $F$ with the mark law. Let $U_Q$ be the upward closure of hub sets of stable members above $Q$, numbering $m_Q$ members. Keep $Q$ if the global marks belong to $U_Q$, and fill all its completions. For $W(Q)>0$,
+\[
+ W(Q)\Pr(F\in U_Q)\ge W(Q)\Pr(M\in U_Q)\ge m_Q .
+\]
+This coupling is needed separately for each trace. The global choices ensure that two retained traces cannot be disjoint, since their witnesses would need opposite sides of the same pair. By expectation some choice retains total weight at least $|\F|$. Apply \eqref{boolean}. Each weighted star counts exactly the original star at its visible center. In Theorem A these centers are all attached leaves, completing the proof.
+
+\section{Private three-edge paths}
+Assume $\eta p\ge\ph r$. Since visible roots exclude hubs only, $N\ge p-|Q|$ and $\eta N\ge\ph k$. Hence \eqref{del} still handles every leaf addition. For a visible root $x$ outside $Q$, we need only consider $Q\cup\{x\}$ independent and $k\ge1$. Its private $a_x$ is still present in $J$. Adding $x$ excludes $a_x$ and possibly other hubs. It suffices to show $i_k(J)\ge i_{k-1}(J-a_x)$.
+
+If $b_x$ is absent, add the isolated $a_x$. Otherwise $a_xb_x$ is an isolated edge. Writing $u_j$ for counts on the rest with $N-1$ owners gives
+\[
+ i_k(J)-i_{k-1}(J-a_x)
+ =(u_k+2u_{k-1})-(u_{k-1}+u_{k-2})\ge0
+\]
+by the width-one calculation, with $k=1$ immediate. This proves monotonicity on all traces, since infeasibility by visible edges or excess size persists under enlargement.
+
+The first two exposure stages preserve $\eta N\ge\ph k$ because a unit of rank costs at most one owner. With at least $N-1$ owners the ratio from $k-1$ to $k$ is at least $L$. Choose the full and empty sides with probabilities $1/(1+L)=\ph^{-1}$ and $1/(2+L)=\ph^{-2}$, respectively. They sum to one. The other bounds remain valid since $1/3<\ph^{-2}$ and partial pairs are fair. Section 4 now gives a visible star.
+
+\head{Leaf center.} If its center is $x\in X$, abbreviate its designated arm by $x-a-b-\ell$. Keep each member containing $\ell$. In a member missing $\ell$, replace $x$ by $\ell$ if $b$ is absent, and replace $\{x,b\}$ by $\{a,\ell\}$ otherwise. The images are independent and distinguished by containing $x$, containing neither $x$ nor $a$, or containing $a$ without $x$. This injects the star into the leaf star, an instance of the escape-path comparison \cite[Theorem 3]{ds}.
+
+\section{Minimum maximal independent sets}
+Let $S$ be maximal independent, $I=S\cap V(G)$ and $U=X\setminus N_G[I]$. Each last edge contributes exactly one vertex. Each $x\in U$ needs an additional first vertex on one of its three-edge paths to dominate it. These vertices are distinct. A maximal independent subset of $G[U]$ can be added to $I$ to dominate $X$, so
+\[
+ |S|\ge p+|I|+|U|\ge p+\sigma .
+\]
+Conversely take $I$ realizing $\sigma$. On every three-edge arm select $b$. On each two-edge arm select $\ell$ if its root belongs to $I$, and $a$ otherwise. Together with $I$ these choices are independent and dominate every arm, every vertex in $X$ and every remaining root. Thus $\mu(T)=p+\sigma$, completing Theorem B. On a three-vertex path with a two-edge arm at the middle and a three-edge arm at each end, $\sigma=1$ while $\mu(G[X])=2$.
+
+The full legal range follows when $\eta p\ge\ph\lfloor(p+\sigma)/2\rfloor$. A simpler sufficient condition is $p\ge\ph\sigma/(2\eta-\ph)$. For pure three-edge arms $X=V(G)$ and $\ph/(2-\ph)=2+\sqrt5$. In particular five arms per vertex suffice. These are sufficient conditions only.
+
+\section{Why fair choices can fail}
+Take a star as base. Give the center and one outer vertex $z$ one two-edge arm each, and each of the other 44 outer vertices four two-edge arms. Then $p=178$ and $r=89$ is legal. Fix the trace consisting solely of the attached leaf at $z$. With the central hub absent, choose $j$ of the 44 wide hubs, leaving $177-4j$ available owners. Put
+\[
+ D(k)=\sum_{j=0}^{44}\binom{44}{j}\binom{177-4j}{k-j}
+\]
+with out-of-range coefficients zero. The counts with and without $z$ are $D(87)$ and $D(88)+\binom{176}{87}$, respectively. The extra term selects the center. Subtraction gives
+\[
+ D(87)-D(88)-\binom{176}{87}
+ =241186110219639795346122330177170781632783259147612>0.
+\]
+Thus the first exposed bit has probability above $1/2$. This rules out domination by fair marks in this argument. The accompanying scripts check the difference by two counts, test the conditional bounds, and search small intersection graphs through rank three. Finite tests are separate from the proof.
+
+\section{Further questions}
+Can the density requirement be removed for three-edge paths or for mixtures? For example, a four-cycle with one three-edge arm at each vertex has $\mu=6$ and $p=4$, so rank three lies beyond our criterion, though it is covered by the general triple theorem \cite[Theorem 3]{pw2}. We leave the unrestricted family and the classification of equality cases open here.
+
+\head{AI disclosure.} OpenAI Codex assisted with mathematical development, proof checking, literature searches, computation, drafting and translation. This preprint has no formal proof certificate.
+\small
+
+\begin{thebibliography}{99}
+\bibitem{ht} F. Holroyd and J. Talbot. Graphs with the Erd\H os--Ko--Rado property. \doi{10.1016/j.disc.2004.08.028}.
+\bibitem{fhk} C. Feghali, G. Hurlbert and V. Kamat. An Erd\H os--Ko--Rado theorem for unions of length 2 paths. \doi{10.1016/j.disc.2020.112121}.
+\bibitem{fjt} C. Feghali, M. Johnson and D. Thomas. Erd\H os--Ko--Rado theorems for a family of trees. \href{https://arxiv.org/abs/1506.07741}{arXiv:1506.07741}.
+\bibitem{spider} thriller1982. The Holroyd--Talbot star bound for spiders of arbitrary arm lengths. \doi{10.5281/zenodo.24993414}.
+\bibitem{car} M. Carrion, M. Fuentes, Z. Joseph and A. Nappo. EKR-Type Theorems for Pendant Graph Constructions. \href{https://arxiv.org/abs/2510.22103v1}{arXiv:2510.22103v1}.
+\bibitem{cor} thriller1982. The Holroyd--Talbot bound and its equality cases for coronas and well-covered chordal graphs. \doi{10.5281/zenodo.25075717}.
+\bibitem{pw1} Q. Peng and P. Wu. Uniform trace inequalities and the Holroyd--Talbot conjecture for split, simplicial, and pendant graphs. \doi{10.5281/zenodo.25019793}.
+\bibitem{pw2} Q. Peng and P. Wu. Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd--Talbot conjecture. \doi{10.5281/zenodo.25021477}.
+\bibitem{pw3} Q. Peng and P. Wu. Exterior traces, strict Erd\H os--Ko--Rado theorems, and stability of nilpotent exterior subspaces. \doi{10.5281/zenodo.25029036}.
+\bibitem{cll} F. Chang, H. Liu and M. Liu. A proof of Chv\'atal's conjecture via a sharp correlation inequality. \href{https://arxiv.org/abs/2609.19123v1}{arXiv:2609.19123v1}.
+\bibitem{eff} D. Ellis, Y. Filmus and E. Friedgut. Chv\'atal's conjecture: a proof from The Book. \href{https://arxiv.org/abs/2609.28404v3}{arXiv:2609.28404v3}.
+\bibitem{ds} J. De Silva, A. B. Dionne, A. Dunkelberg and P. E. Harris. Very well-covered graphs with the Erd\H os--Ko--Rado property. \href{https://arxiv.org/abs/2106.09067}{arXiv:2106.09067}.
+\end{thebibliography}
+\end{document}

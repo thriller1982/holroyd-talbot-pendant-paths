@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+\usepackage[unicode,colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{123D54}
+\setlength\parindent{1.25em}
+\setlength\parskip{3pt}
+\linespread{1.08}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{\textsf{PENDANT PATHS \quad / \quad HOLROYD--TALBOT}}\hfill\textsf{v1.0.0}\qquad}
+\newcommand{\I}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ph}{\varphi}
+\newcommand{\st}{\mathcal S}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textsf{\color{teal}COMBINATORICS \quad / \quad PREPRINT}\hfill\textsf{12 DEC 2026 \quad v1.0.0}
+\par\noindent{\color{ink}\rule{\linewidth}{1pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink}
+外挂二边与三边路径图的 Holroyd--Talbot 猜想
+\par}\vspace{9pt}
+{\large thriller1982}\quad\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{摘要}\quad 在任意有限简单底图的每个顶点接正数条二边路径。我们证明，在不超过路径总数一半的每个正整数秩，某个外挂末端叶星达到相交族上界。允许同时接三边路径时，我们求出最小极大独立集大小，并在显式秩条件下证明相同的星界。私有三边路径允许在加权归约中保留其根。证明的关键是用叶子集互补对的偏置取向控制隐藏点的选择。
+\end{quotation}
+\section{引言与主要结果}
+记 $\I_r(T)$ 为图 $T$ 的独立 $r$ 元集族，$\I_r(T;v)$ 为其中含 $v$ 的星，$\mu(T)$ 为极大独立集的最小大小。相交族的任意两个成员相交。Holroyd 与 Talbot \cite{ht} 猜想，当 $1\le r\le\lfloor\mu(T)/2\rfloor$ 时，$\I_r(T)$ 中存在一颗星达到最大相交族的大小。称这些秩为合法秩，本文只讨论这个非严格结论。
+
+设 $G$ 为非空有限简单图。在每点 $v$ 外挂 $s_v$ 条 $v-a-\ell$ 和 $t_v$ 条 $v-a-b-\ell$，其中条数是非负整数且 $s_v+t_v\ge1$。所有新增点互异，只增加路径所示的边。所得图记作 $T$，令 $p=\sum_v(s_v+t_v)$，$X=\{v:s_v=0\}$。定义
+\[
+ \sigma=\min\{|I|: I\subseteq V(G)\text{ independent},\ X\subseteq N_G[I]\},
+ \qquad \ph=(1+\sqrt5)/2.
+\]
+\head{定理 A} 若所有 $t_v=0$，则 $\mu(T)=p$。对每一合法秩 $r$ 和相交族 $\F\subseteq\I_r(T)$，有
+\begin{equation}\label{goal}
+ |\F|\le\max_{\ell\ \mathrm{attached\ leaf}}|\I_r(T;\ell)|.
+\end{equation}
+\head{定理 B} 一般地，$\mu(T)=p+\sigma$。若每个 $s_v\le1$，取 $\eta=1$，否则取 $\eta=5/6$。满足 $\ph r\le\eta p$ 的每个合法秩均有式 \eqref{goal}。特别地，若每个 $s_v=0$，则 $\sigma=\mu(G)$，且 $p\ge(2+\sqrt5)\mu(G)$ 足以覆盖全部合法秩。
+
+\section{与已有工作的关系}
+若底图无边且每点一条二边臂，定理 A 给出 Feghali、Hurlbert 与 Kamat 对三顶点路径无交并证明的范围 \cite[Theorem 1]{fhk}。单根情形是蜘蛛图 \cite{fjt,spider}。给根挂私团时，所有新增团点都邻接根 \cite{car,cor}。这里的二边臂只有首点邻接根。
+
+Peng 与 Wu 分别使用独立闭邻域见证集 \cite[Theorem 3]{pw1}、树中至多一边的剩余图 \cite[Theorem 5]{pw2}、有序团与支撑群 \cite[Theorems 4.2, 4.3 and Corollary 5.5]{pw3}。以四环每点挂两条二边臂为例。每个根的邻点都有位于根的闭邻域之外的邻点，因此根的闭邻域按包含关系极小，极小代表中的根仍诱导四环。每个支撑点也只有一片叶。这里可以将根移动到距离二的叶，即使根的闭邻域不包含叶的闭邻域。
+
+\section{加权归约}
+\head{布尔格不等式} 设 $O$ 是非空有限全序集。若 $W:2^O\to\mathbb R_{\ge0}$ 随包含关系递减，且相交族 $\mathcal R$ 无空成员，则
+\begin{equation}\label{boolean}
+ \sum_{Q\in\mathcal R}W(Q)\le\max_{i\in O}\sum_{Q\ni i}W(Q).
+\end{equation}
+这就是 Chang、Liu 与 Liu 的加权界 \cite[Proposition 5.3]{cll}。具体地，在整个布尔格中一次性将 $\mathcal R$ 扩充为极大相交族 $\mathcal U$。由 Ellis、Filmus 与 Friedgut \cite[Theorem 2]{eff}，对每个下闭族 $D$ 均有
+\[
+ |\mathcal U\cap D|\le\sum_i c_i|\{Q\in D:i\in Q\}|,\qquad
+ c_i=\sum_{\max S=i}\widehat h(S)^2,\quad h=2\,1_{\mathcal U}-1 .
+\]
+其中 $\widehat h(S)=2^{-|O|}\sum_A h(A)(-1)^{|S\cap A|}$。每对互补集恰有一侧属于 $\mathcal U$，故常数项为零，由 Parseval 等式得 $\sum c_i=1$。对 $t\ge0$ 的 $D=\{W>t\}$ 使用同一组系数积分，再用最大项控制平均值。
+
+\head{可见点和隐藏点} 令 $O$ 为 $X$ 与所有外挂末端叶的并。称末边的非叶端为支撑点。其余隐藏点称为枢纽，包括 $X$ 外的根与三边臂首点。每个支撑点恰邻接一个枢纽和一片私叶。每个枢纽 $z$ 有非空叶池 $L_z$，由其支撑点的私叶组成。对每个 $x\in X$ 指定一条 $x-a_x-b_x-\ell_x$，有 $N_T(a_x)=\{x,b_x\}$。
+
+对 $Q\subseteq O$，令 $W(Q)$ 计 $\I_r(T)$ 中在 $O$ 上的迹恰为 $Q$ 的成员。若 $Q$ 独立且大小不超过 $r$，在隐藏图中去掉 $Q$ 的邻点得 $J$。记 $k=r-|Q|$，存活支撑点数为 $N$。则 $W(Q)=i_k(J)$，其中 $i_j$ 计独立 $j$ 元集，负指标时取零。其他情形 $W(Q)=0$。
+
+\section{二边外挂}
+纯二边时，极大性要求每条末边恰取一端，全体支撑点又构成独立支配集。因此 $\mu(T)=p$。固定合法秩 $r$，有 $N=p-|Q|\ge2k$。以下计数与取向论证也允许存在可见根。
+
+\subsection{扩展计数}
+考虑任意隐藏诱导子图，允许孤立支撑点和零宽枢纽。宽度 $q_z$ 为仍与 $z$ 相邻的支撑点数。对 $j\ge0$ 有
+\begin{equation}\label{ratio}
+ (j+1)i_{j+1}(J)\ge(\eta N-j)i_j(J).
+\end{equation}
+这里总可取 $5/6$，宽度均至多一时可取 $1$。在均匀独立 $j$ 元集 $A$ 中，若选中正宽度 $q$ 的枢纽，可将它换成本池任一支撑点，得到 $q$ 个像互不相交的单射，像中都没有该枢纽。本池唯一选中的支撑点确定替换。因此枢纽入选概率至多 $1/(q+1)$。可添加的支撑点数为
+\[
+ N-j-\sum_{z\in A\ \mathrm{hub}}(q_z-1).
+\]
+零宽项有利。对整数 $q\ge1$，由 $(q-2)(q-3)\ge0$ 得 $(q-1)/(q+1)\le q/6$。由于 $\sum q_z\le N$，期望损失至多 $N/6$，宽度均至多一时至多为零。每个扩展集最多计 $j+1$ 次。起始层为空时式 \eqref{ratio} 直接成立。
+
+\head{删除一个支撑点} 若 $k\ge1$ 且 $\eta N\ge\ph k$，则对任意支撑点 $a$ 有
+\begin{equation}\label{del}
+ i_k(J)\ge i_{k-1}(J-a).
+\end{equation}
+$k=1$ 时用 $\{a\}$。孤立的 $a$ 总可直接添加。否则记其枢纽为 $z$。当 $q_z\ge3$ 时，若无 $z$ 就加 $a$，若有则以另外两个固定的本池支撑点替换 $z$。两支均单射，可由是否含 $a$ 区分。
+
+当 $q_z=1,2$ 时删去 $z$、其枢纽邻点及本池支撑点，余图计数记为 $u_j$。先抵消不含 $z$ 时加 $a$ 的像。式 \eqref{del} 两边含 $z$ 各项之差为 $u_{k-1}-u_{k-2}$。剩下的同时避开 $z,a$ 的大集至少有 $u_k$ 个，宽二时还可用另一支撑点得到额外的 $u_{k-1}$ 个。
+
+令 $L=\ph-1$。剩 $N-d$ 个支撑点时，$d=1,2$，由式 \eqref{ratio} 得
+\[
+ u_{k-1}\ge\frac{Lk+2-d\eta}{k-1}u_{k-2}\ge L u_{k-2},
+ \qquad u_k\ge\left(L+\frac{1-\eta}{k}\right)u_{k-1}\quad(d=1).
+\]
+因此宽一用 $L(1+L)=1$，宽二用 $2L>1$，即证式 \eqref{del}。定理 A 中 $2\eta\ge5/3>\ph$，由式 \eqref{del}，加可见叶不会增加 $W$。秩已达 $r$ 的迹没有正权扩展。
+
+\subsection{稳定化与互补对}
+依次把支撑点向其叶、枢纽向本池每片叶移动，每次处理一个有序对。只在成员含源点而缺目标且替换像尚不在族中时移动。目标的唯一邻点被移走或已被排除。两个移动像必交。若移动像与静止成员不交，则后者含源点且缺目标，其替换像已在族中并与移动前的成员不交，矛盾。因此大小和相交性保持。每次实际变化都减少隐藏点总出现次数，故可达稳定。
+
+迹不可能为空。否则将该成员所有枢纽移到各自池中的叶，再将其余支撑点移到私叶，稳定性保证所得不交成员仍在族中。若两迹不交，将第一成员内的共有支撑点移到其叶，第二成员必不含这些叶。此举不涉及共有枢纽的叶池。若每个共有枢纽都有双方未用的叶，将它们逐一移到那些叶便得到不交成员。因此必有共有枢纽，其池在两迹上的部分恰好互补。
+
+对每个枢纽及其叶池中每个无序互补对子，在全局独立选取一侧。满侧概率 $5/8$，空侧概率 $3/8$，其余对子各半。对固定迹 $Q$，若选中了 $Q\cap L_z$ 就标记枢纽 $z$。各枢纽的标记相互独立。
+
+\subsection{条件支配}
+在 $Q$ 的均匀补全中，先暴露叶池已满的枢纽，再暴露未动的原宽一枢纽，最后暴露其余枢纽。只考虑正概率前缀。被禁枢纽的位为零。仍用 $N,k$ 表示剩余量。选中第一类枢纽只扣一秩，选中第二类各扣一，故前两阶段保持 $N\ge2k$。当 $k=0$ 时后续位全为零。
+
+删去当前枢纽、其枢纽邻点及其存活支撑点，余图计数为 $u_j$。选中分支有 $u_{k-1}$ 种。满池的未选分支至少有 $u_k$ 种。未动宽一池的未选分支可选或不选支撑点，至少有 $u_k+u_{k-1}$ 种。两种情况下至少剩 $2k-1$ 个支撑点，由式 \eqref{ratio} 得 $u_k\ge(2/3)u_{k-1}$。两种入选概率分别至多 $3/5<5/8$ 和 $3/8$。其他未动池由替换得上界 $1/3$，部分占用池上界为 $1/2$，因为其他枢纽不会消耗本池支撑点。
+
+对固定 $Q$，按暴露顺序用独立均匀数分别与条件概率和标记概率比较，从而将真实枢纽集 $M$ 耦合为具有标记分布的集合 $F$ 的子集。设稳定族在 $Q$ 上有 $m_Q$ 个成员，令 $U_Q$ 为这些成员的枢纽集的上闭包。若全局标记集属于 $U_Q$ 就保留 $Q$ 并填满全部补全。当 $W(Q)>0$ 时，
+\[
+ W(Q)\Pr(F\in U_Q)\ge W(Q)\Pr(M\in U_Q)\ge m_Q .
+\]
+耦合只需对每条迹分别成立。全局选择保证保留的两迹不可能不交，否则其见证将要求同一对子同时取相反两侧。由期望可取一种选择使保留总权至少为 $|\F|$。应用式 \eqref{boolean}，每颗加权星恰计原图相应可见中心的星。定理 A 中这些中心全是外挂叶，证毕。
+
+\section{私有三边路径}
+假设 $\eta p\ge\ph r$。由于可见根只排除枢纽，有 $N\ge p-|Q|$，从而 $\eta N\ge\ph k$。每次加叶仍适用式 \eqref{del}。对 $Q$ 外的可见根 $x$，只需考虑 $Q\cup\{x\}$ 独立且 $k\ge1$ 的情形。私有的 $a_x$ 仍在 $J$ 中。加入 $x$ 会排除 $a_x$ 和可能的其他枢纽，只需证 $i_k(J)\ge i_{k-1}(J-a_x)$。
+
+若 $b_x$ 缺席，直接加入孤立点 $a_x$。否则 $a_xb_x$ 是孤立边。余图有 $N-1$ 个支撑点，计数记为 $u_j$，则
+\[
+ i_k(J)-i_{k-1}(J-a_x)
+ =(u_k+2u_{k-1})-(u_{k-1}+u_{k-2})\ge0
+\]
+这来自宽一计算，$k=1$ 时显然。可见边冲突与超秩在扩张后仍然存在，所以所有迹的权重均满足单调性。
+
+前两阶段每扣一秩至多损失一个支撑点，故保持 $\eta N\ge\ph k$。至少剩 $N-1$ 个支撑点时，从 $k-1$ 到 $k$ 的乘法系数至少为 $L$。满侧和空侧概率分别取 $1/(1+L)=\ph^{-1}$ 和 $1/(2+L)=\ph^{-2}$，恰好和为一。由于 $1/3<\ph^{-2}$ 且部分池仍公平，其余估计成立。第 4 节的论证给出可见星。
+
+\head{叶星中心} 若中心是 $x\in X$，简记指定臂为 $x-a-b-\ell$。含 $\ell$ 的成员不动。对缺 $\ell$ 的成员，若无 $b$ 则用 $\ell$ 换 $x$，否则用 $\{a,\ell\}$ 换 $\{x,b\}$。三类像均独立，分别含 $x$、同时缺 $x,a$、含 $a$ 而缺 $x$。这给出到叶星的单射，也是逃逸路径比较的特例 \cite[Theorem 3]{ds}。
+
+\section{最小极大独立集}
+设 $S$ 为极大独立集，$I=S\cap V(G)$，$U=X\setminus N_G[I]$。每条末边恰贡献一点。每个 $x\in U$ 还须由自己的一条三边臂首点支配，这些首点互异。把 $G[U]$ 的一个极大独立集加入 $I$ 即可支配 $X$，故
+\[
+ |S|\ge p+|I|+|U|\ge p+\sigma .
+\]
+反向取达到 $\sigma$ 的 $I$。每条三边臂取 $b$。二边臂的根若在 $I$ 中则选 $\ell$，否则选 $a$。这些点和 $I$ 合并后独立，并支配各臂、$X$ 和其余所有根。故 $\mu(T)=p+\sigma$，定理 B 得证。三点路径中点挂一条二边臂、两端各挂一条三边臂时，$\sigma=1$ 而 $\mu(G[X])=2$。
+
+当 $\eta p\ge\ph\lfloor(p+\sigma)/2\rfloor$ 时可覆盖全合法秩。更简便的充分条件是 $p\ge\ph\sigma/(2\eta-\ph)$。纯三边时 $X=V(G)$ 且 $\ph/(2-\ph)=2+\sqrt5$，特别地每点五臂足够。这些都只是充分条件。
+
+\section{公平取向为何可能失效}
+以星图为底图。中心和一个外围点 $z$ 各挂一条二边臂，其余 44 个外围点各挂四条二边臂。此时 $p=178$，临界秩 $r=89$ 合法。固定迹只含 $z$ 的外挂叶。当中心枢纽缺席时，从 44 个宽枢纽中选 $j$ 个，剩下 $177-4j$ 个可用支撑点。令
+\[
+ D(k)=\sum_{j=0}^{44}\binom{44}{j}\binom{177-4j}{k-j}
+\]
+越界系数取零。选中和不选 $z$ 的计数分别为 $D(87)$ 和 $D(88)+\binom{176}{87}$，额外项对应选中心。相减得
+\[
+ D(87)-D(88)-\binom{176}{87}
+ =241186110219639795346122330177170781632783259147612>0.
+\]
+因而第一位入选概率超过 $1/2$，排除了在此论证中用公平标记作概率支配。附带脚本用两种计数核对此差值，检验条件界，并在小例子中对至多三秩的交图搜索最大团。有限试验独立于证明。
+
+\section{后续问题}
+对三边臂和混装能否去掉密度要求？例如四环每点一条三边臂时 $\mu=6$ 且 $p=4$，秩三超出本文条件，尽管已有一般三元组定理覆盖此例 \cite[Theorem 3]{pw2}。本文未解决无密度限制的一般情形，也未分类等号族。
+
+\head{AI 使用说明} OpenAI Codex 参与数学推导、证明检查、文献检索、计算、写作和翻译。本预印本未作形式化验证。
+\small
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{99}
+\bibitem{ht} F. Holroyd and J. Talbot. Graphs with the Erd\H os--Ko--Rado property. \doi{10.1016/j.disc.2004.08.028}.
+\bibitem{fhk} C. Feghali, G. Hurlbert and V. Kamat. An Erd\H os--Ko--Rado theorem for unions of length 2 paths. \doi{10.1016/j.disc.2020.112121}.
+\bibitem{fjt} C. Feghali, M. Johnson and D. Thomas. Erd\H os--Ko--Rado theorems for a family of trees. \href{https://arxiv.org/abs/1506.07741}{arXiv:1506.07741}.
+\bibitem{spider} thriller1982. The Holroyd--Talbot star bound for spiders of arbitrary arm lengths. \doi{10.5281/zenodo.24993414}.
+\bibitem{car} M. Carrion, M. Fuentes, Z. Joseph and A. Nappo. EKR-Type Theorems for Pendant Graph Constructions. \href{https://arxiv.org/abs/2510.22103v1}{arXiv:2510.22103v1}.
+\bibitem{cor} thriller1982. The Holroyd--Talbot bound and its equality cases for coronas and well-covered chordal graphs. \doi{10.5281/zenodo.25075717}.
+\bibitem{pw1} Q. Peng and P. Wu. Uniform trace inequalities and the Holroyd--Talbot conjecture for split, simplicial, and pendant graphs. \doi{10.5281/zenodo.25019793}.
+\bibitem{pw2} Q. Peng and P. Wu. Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd--Talbot conjecture. \doi{10.5281/zenodo.25021477}.
+\bibitem{pw3} Q. Peng and P. Wu. Exterior traces, strict Erd\H os--Ko--Rado theorems, and stability of nilpotent exterior subspaces. \doi{10.5281/zenodo.25029036}.
+\bibitem{cll} F. Chang, H. Liu and M. Liu. A proof of Chv\'atal's conjecture via a sharp correlation inequality. \href{https://arxiv.org/abs/2609.19123v1}{arXiv:2609.19123v1}.
+\bibitem{eff} D. Ellis, Y. Filmus and E. Friedgut. Chv\'atal's conjecture: a proof from The Book. \href{https://arxiv.org/abs/2609.28404v3}{arXiv:2609.28404v3}.
+\bibitem{ds} J. De Silva, A. B. Dionne, A. Dunkelberg and P. E. Harris. Very well-covered graphs with the Erd\H os--Ko--Rado property. \href{https://arxiv.org/abs/2106.09067}{arXiv:2106.09067}.
+\end{thebibliography}
+\end{document}

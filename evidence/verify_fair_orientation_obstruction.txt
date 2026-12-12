@@ -1,0 +1,1 @@
+p=178, r=89: the exhausted hub bit has exact probability > 1/2.
